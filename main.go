@@ -24,7 +24,6 @@ func main() {
 	if err != nil {
 		log.Fatal(err)
 	}
-	fmt.Printf("page 0 currently reads: %q\n", firstLine(pg.Data()))
 
 	msg := fmt.Sprintf("hello from the pager (was %d pages on open)", pages)
 	clear(pg.Data())
@@ -35,14 +34,4 @@ func main() {
 
 	pages, _ = p.NumPages()
 	fmt.Printf("wrote page 0, now %d pages\n", pages)
-}
-
-// firstLine trims trailing zero bytes so we print the message, not 4 KB of NULs.
-func firstLine(b []byte) string {
-	for i, c := range b {
-		if c == 0 {
-			return string(b[:i])
-		}
-	}
-	return string(b)
 }
